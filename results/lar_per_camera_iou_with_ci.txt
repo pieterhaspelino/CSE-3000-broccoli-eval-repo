@@ -1,0 +1,28 @@
+LAR per-camera marginal IoU vs visible GT (95% cluster bootstrap CI, clustered on track_id)
+
+Notes: Hardy LAR has visible-mask GT only. ORCNN/Christofi predictions are AMODAL
+by design, so their IoU vs visible GT is bounded by the head's visible-pixel ratio
+(see §V-B in paper) and is NOT a defensible amodal mask-quality number on this dataset.
+Detection rate is over all frames; IoU is over detected frames only.
+
+camera         model      n_tot n_det tracks  detection          IoU mean [95% CI]
+----------------------------------------------------------------------------------
+Logitech       MRCNN        649     9    130       1.4%        0.206 [0.000, 0.468]
+Logitech       ORCNN        649     5    130       0.8%        0.433 [0.115, 0.750]
+Logitech       Christofi    649   125    130      19.3%        0.465 [0.406, 0.519]
+Logitech       Baseline     649    70    130      10.8%        0.550 [0.445, 0.645]
+
+RealSense_A    MRCNN        115    14     23      12.2%        0.437 [0.152, 0.644]
+RealSense_A    ORCNN        115    14     23      12.2%        0.355 [0.056, 0.570]
+RealSense_A    Christofi    115    49     23      42.6%        0.475 [0.344, 0.596]
+RealSense_A    Baseline     115    17     23      14.8%        0.573 [0.296, 0.801]
+
+RealSense_B    MRCNN        600   110    120      18.3%        0.636 [0.552, 0.709]
+RealSense_B    ORCNN        600   115    120      19.2%        0.570 [0.492, 0.637]
+RealSense_B    Christofi    600   270    120      45.0%        0.536 [0.493, 0.577]
+RealSense_B    Baseline     600   123    120      20.5%        0.656 [0.587, 0.713]
+
+ZED-2          MRCNN        740   615    149      83.1%        0.173 [0.144, 0.203]
+ZED-2          ORCNN        740   605    149      81.8%        0.176 [0.146, 0.206]
+ZED-2          Christofi    740   516    149      69.7%        0.131 [0.105, 0.159]
+ZED-2          Baseline     740   221    149      29.9%        0.204 [0.157, 0.252]
